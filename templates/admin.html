@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrekkerSafe | Rescue Dashboard</title><link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
+<body><header><div class="brand">⛰ TrekkerSafe</div><nav><a href="/">Trekker</a><a class="active" href="/admin">Rescue dashboard</a></nav><span class="pill">COORDINATION CENTRE</span></header>
+<main class="layout"><section class="hero compact"><div><p class="eyebrow">EMERGENCY OPERATIONS</p><h1>Rescue <span>dashboard</span></h1><p class="muted">Monitor reported incidents and coordinate response.</p></div></section>
+<section class="stats">
+<div class="stat panel"><small>TOTAL INCIDENTS</small><strong id="total">0</strong></div><div class="stat panel"><small>PENDING</small><strong id="pending">0</strong></div><div class="stat panel"><small>ASSIGNED</small><strong id="assigned">0</strong></div><div class="stat panel"><small>RESOLVED</small><strong id="resolved">0</strong></div>
+</section>
+<section class="grid two"><article class="panel"><div class="row"><h2>Incident map</h2><button class="small secondary" id="refresh">Refresh</button></div><div id="adminMap"></div><p class="hint">Map markers use the incident coordinates supplied by the trekker device.</p></article>
+<article class="panel"><h2>Incident feed</h2><div id="incidents" class="activity"><p class="muted">Loading incidents…</p></div></article></section>
+</main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/static/admin.js"></script></body></html>

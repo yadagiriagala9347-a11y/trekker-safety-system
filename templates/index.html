@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TrekkerSafe | Trekker Portal</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header><div class="brand">⛰ TrekkerSafe</div><nav><a class="active" href="/">Trekker</a><a href="/admin">Rescue dashboard</a></nav><span class="pill" id="networkPill">Checking connection…</span></header>
+<main class="layout">
+  <section class="hero">
+    <div><p class="eyebrow">OFFLINE-FIRST TREKKER PROTECTION</p><h1>Your trek.<br><span>Your safety.</span></h1>
+    <p class="muted">Track your trek, send an SOS and keep emergency information safe when connectivity drops.</p></div>
+    <div class="hero-stat"><small>LOCAL EMERGENCY QUEUE</small><strong id="queueCount">0</strong><small>messages waiting to sync</small></div>
+  </section>
+  <section class="grid two">
+    <article class="panel">
+      <h2>Trekker profile</h2>
+      <label>Your name<input id="trekkerName" value="Demo Trekker" maxlength="100"></label>
+      <div class="actions"><button class="primary" id="startTrek">Start trek</button><button class="secondary" id="endTrek">End trek</button></div>
+      <div class="statusline"><span class="dot" id="trekDot"></span><span id="trekStatus">Trek not started</span></div>
+      <div class="actions wrap">
+        <button class="danger" id="sosBtn">SOS – NEED HELP</button>
+        <button class="warning" id="fallBtn">Simulate fall event</button>
+        <button class="secondary" id="deviationBtn">Simulate route deviation</button>
+      </div>
+      <p class="hint">Fall and route-deviation controls are prototype simulations, not trained AI or real sensor detection.</p>
+    </article>
+    <article class="panel">
+      <div class="row"><h2>Location</h2><button class="small secondary" id="locateBtn">Get GPS</button></div>
+      <div id="map"></div>
+      <p class="coords" id="coords">Location not acquired yet.</p>
+      <p class="hint">Browser GPS usually requires HTTPS and permission. If unavailable, use the demo location button below.</p>
+      <button class="small secondary" id="demoLocation">Use demo coordinates</button>
+    </article>
+  </section>
+  <section class="grid two">
+    <article class="panel">
+      <h2>Offline communication status</h2>
+      <div class="info-row"><span>Internet connection</span><strong id="internetState">Unknown</strong></div>
+      <div class="info-row"><span>Local incident storage</span><strong class="green">Enabled</strong></div>
+      <div class="info-row"><span>Bluetooth / LoRa radio</span><strong>Not connected – simulated later</strong></div>
+      <div class="info-row"><span>Pending SOS messages</span><strong id="pendingCount">0</strong></div>
+      <button class="primary full" id="syncBtn">Attempt server synchronization</button>
+    </article>
+    <article class="panel">
+      <h2>Recent activity</h2><div id="activity" class="activity"><p class="muted">No activity yet.</p></div>
+    </article>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body></html>
